@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Anna's Closet — women's fashion, swimwear and statement pieces. Pretoria and nationwide delivery via PEP PAXI.">
+<title>Anna's Closet | Women's Fashion</title>
+<style>
+:root{
+  --pink:#f49ab8; --pink-dark:#d96b91; --pink-soft:#fff1f6;
+  --ink:#2d2026; --muted:#766a70; --white:#fff; --line:#f0dbe3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.topbar{background:#2d2026;color:#fff;text-align:center;padding:9px 16px;font-size:13px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 22px}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:700;letter-spacing:-.5px}
+.logo span{color:var(--pink-dark)}
+.navlinks{display:flex;gap:24px;font-size:14px}
+.navlinks a:hover{color:var(--pink-dark)}
+.hero{background:linear-gradient(135deg,#fff5f8,#ffe7ef);padding:66px 22px 58px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--pink-dark);font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(45px,6vw,76px);line-height:.98;margin:14px 0 20px}
+.hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:550px}
+.cta{display:inline-flex;background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;margin-top:12px}
+.hero-card{position:relative}
+.hero-card img{width:100%;height:560px;object-fit:cover;border-radius:28px;box-shadow:0 24px 60px rgba(45,32,38,.16)}
+.badge{position:absolute;bottom:20px;left:20px;background:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 10px 30px rgba(45,32,38,.12);font-size:13px}
+.section{max-width:1180px;margin:auto;padding:70px 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+.section h2{font-family:Georgia,serif;font-size:38px;margin:0 0 7px}
+.section-head p{color:var(--muted);margin:0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.filter{border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:999px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;transition:.2s;box-shadow:0 4px 18px rgba(45,32,38,.04)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(45,32,38,.10)}
+.card-img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#f8f1f4}
+.card-body{padding:15px}
+.card-cat{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--pink-dark);font-weight:800}
+.card h3{font-size:16px;margin:7px 0}
+.price{font-weight:800;margin-bottom:12px}
+.details{font-size:13px;color:var(--muted);line-height:1.5;min-height:40px}
+.order{display:block;text-align:center;background:var(--pink-soft);color:var(--pink-dark);font-weight:800;padding:11px;border-radius:12px;margin-top:13px}
+.order:hover{background:var(--pink);color:#fff}
+.info{background:#fff7fa}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info-card{background:#fff;border:1px solid var(--line);padding:25px;border-radius:20px}
+.icon{font-size:27px}
+.info-card h3{margin:12px 0 8px}
+.info-card p{color:var(--muted);line-height:1.6;margin:0}
+footer{background:#2d2026;color:#fff;padding:40px 22px}
+.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:30px}
+footer p{color:#d9cdd1}
+.modal{display:none;position:fixed;inset:0;background:rgba(30,20,25,.65);z-index:50;padding:20px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:24px;max-width:800px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.modal-content{display:grid;grid-template-columns:1fr 1fr}
+.modal-content img{width:100%;height:100%;min-height:450px;object-fit:cover}
+.modal-info{padding:30px}
+.close{position:absolute;right:15px;top:12px;border:0;background:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:22px;z-index:2}
+.whatsapp{display:block;text-align:center;background:#25D366;color:#fff;padding:13px;border-radius:12px;font-weight:800;margin-top:18px}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-card img{height:450px}.grid{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:520px){.hero{padding-top:42px}.section{padding:52px 16px}.nav{padding:13px 16px}.grid{gap:12px}.card-body{padding:12px}.card h3{font-size:14px}.details{font-size:12px}.hero-card img{height:430px}.modal-content{grid-template-columns:1fr}.modal-content img{min-height:300px;height:380px}}
+</style>
+</head>
+<body>
+<div class="topbar">Pretoria delivery • Nationwide delivery available via PEP PAXI</div>
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">Anna's <span>Closet</span></a>
+    <div class="navlinks">
+      <a href="#shop">Shop</a><a href="#delivery">Delivery</a><a href="#about">About</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Welcome to Anna's Closet</div>
+      <h1>Find your next favourite look.</h1>
+      <p>Curated women's fashion for every mood — from statement dresses and swimwear to pieces made for your everyday wardrobe. Browse all 24 pieces below.</p>
+      <a class="cta" href="#shop">Shop the collection ↓</a>
+    </div>
+    <div class="hero-card">
+      <img src="images/product-1.jpeg" alt="Featured fashion look">
+      <div class="badge">♡ New looks • Carefully selected</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head">
+    <div><h2>The Collection</h2><p>Choose a piece and enquire on WhatsApp.</p></div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="section info" id="delivery">
+  <div class="section-head"><div><h2>Shopping with Anna's Closet</h2><p>Simple, personal and convenient.</p></div></div>
+  <div class="info-grid">
+    <div class="info-card"><div class="icon">📦</div><h3>Nationwide delivery</h3><p>We can arrange delivery across South Africa via PEP PAXI. Pretoria is our main delivery area.</p></div>
+    <div class="info-card"><div class="icon">💬</div><h3>Order on WhatsApp</h3><p>Select an item, tell us your size and quantity, and we'll confirm availability and the next steps.</p></div>
+    <div class="info-card"><div class="icon">♡</div><h3>Made for your wardrobe</h3><p>Browse all 24 pieces in the current Anna's Closet collection.</p></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head"><div><h2>About Anna's Closet</h2><p>A small fashion catalogue with a big love for style.</p></div></div>
+  <p style="max-width:720px;color:var(--muted);line-height:1.8">Anna's Closet brings together feminine, confident and statement-making pieces. Browse the collection online and message us directly to enquire about sizing, availability and delivery.</p>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="logo">Anna's <span>Closet</span></div><p>Women's fashion • Pretoria & South Africa</p></div>
+    <div><p>WhatsApp ordering<br><strong>063 278 2989</strong></p></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <div class="card-cat" id="modalCat"></div>
+        <h2 id="modalName" style="font-family:Georgia,serif;font-size:32px"></h2>
+        <div class="price" id="modalPrice"></div>
+        <p id="modalDesc" style="color:var(--muted);line-height:1.7"></p>
+        <p><strong>Sizes:</strong> <span id="modalSizes"></span></p>
+        <a id="modalOrder" class="whatsapp" href="#" target="_blank">Order / Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [{"id": 1, "name": "Lace Corset Mini Dress", "category": "Dresses", "price": "R140", "sizes": "S–XL", "description": "Elegant black mini dress with lace sleeves and corset-style detailing.", "image": "images/product-1.jpeg"}, {"id": 2, "name": "Lilac Chain Bikini Set", "category": "Swimwear", "price": "R180", "sizes": "S–XL", "description": "Lilac two-piece bikini set with decorative chain detail.", "image": "images/product-2.jpeg"}, {"id": 3, "name": "Orange Fringe Mini Dress", "category": "Dresses", "price": "R120", "sizes": "S–XL", "description": "Statement orange mini dress with playful fringe detailing.", "image": "images/product-3.jpeg"}, {"id": 4, "name": "Pink Bow Bikini Set", "category": "Swimwear", "price": "R140", "sizes": "S–XL", "description": "Pink bow-detail bikini set with matching accessories.", "image": "images/product-4.jpeg"}, {"id": 5, "name": "Beige Fringe Knit Dress", "category": "Dresses", "price": "R100", "sizes": "S–XL", "description": "Elegant beige knit dress with a long fringe hem.", "image": "images/product-5.jpeg"}, {"id": 6, "name": "Wide-Leg Tailored Trousers", "category": "Bottoms", "price": "R180", "sizes": "S–XL", "description": "Smart wide-leg trousers in a rich neutral tone.", "image": "images/product-6.jpeg"}, {"id": 7, "name": "Olive Ruched Maxi Dress", "category": "Dresses", "price": "R150", "sizes": "S–XL", "description": "Fitted olive maxi dress with ruched and ruffle detailing.", "image": "images/product-7.jpeg"}, {"id": 8, "name": "Red Side-Slit Maxi Dress", "category": "Dresses", "price": "R150", "sizes": "S–XL", "description": "Bold red maxi dress with a dramatic side slit and tie detail.", "image": "images/product-8.jpeg"}, {"id": 9, "name": "Pink Floral Bikini Set", "category": "Swimwear", "price": "R140", "sizes": "S–XL", "description": "Soft pink floral bikini with textured flower details.", "image": "images/product-9.jpeg"}, {"id": 10, "name": "White Knit Mini Dress", "category": "Dresses", "price": "R120", "sizes": "S–XL", "description": "White knitted mini dress with a textured fringe hem.", "image": "images/product-10.jpeg"}, {"id": 11, "name": "Pink Vacation Bikini Set", "category": "Swimwear", "price": "R140", "sizes": "S–XL", "description": "Pink bikini paired with a cropped vacation-style tee.", "image": "images/product-11.jpeg"}, {"id": 12, "name": "Cherry Pink Bikini Set", "category": "Swimwear", "price": "R140", "sizes": "S–XL", "description": "Pink cherry-print bikini set with matching cropped tee.", "image": "images/product-12.jpeg"}, {"id": 13, "name": "Burgundy Lace Slip Dress", "category": "Dresses", "price": "R150", "sizes": "S–XL", "description": "Burgundy satin-look slip dress with delicate lace trim.", "image": "images/product-13.jpeg"}, {"id": 14, "name": "Black Lace Corset Top", "category": "Tops", "price": "R100", "sizes": "S–XL", "description": "Black structured corset-style top with delicate lace detailing.", "image": "images/product-14.jpeg"}, {"id": 15, "name": "Chocolate Ruched Maxi Dress", "category": "Dresses", "price": "R150", "sizes": "S–XL", "description": "Elegant chocolate-brown fitted maxi dress with gathered detailing.", "image": "images/product-15.jpeg"}, {"id": 16, "name": "Cream Bikini & Crochet Skirt Set", "category": "Swimwear", "price": "R160", "sizes": "S–XL", "description": "Cream bikini paired with a lightweight crochet wrap skirt.", "image": "images/product-16.jpeg"}, {"id": 17, "name": "Pink Striped Maxi Dress", "category": "Dresses", "price": "R180", "sizes": "S–XL", "description": "Feminine pink striped maxi dress with a full, flowing skirt.", "image": "images/product-17.jpeg"}, {"id": 18, "name": "Red Crop Top & Skirt Set", "category": "Sets", "price": "R160", "sizes": "S–XL", "description": "Fitted red crop top and ruched maxi skirt co-ord set.", "image": "images/product-18.jpeg"}, {"id": 19, "name": "Pink Gingham Maxi Dress", "category": "Dresses", "price": "R140", "sizes": "S–XL", "description": "Pretty pink patterned maxi dress with a fitted bodice and flowing skirt.", "image": "images/product-19.jpeg"}, {"id": 20, "name": "Black Button Mini Dress", "category": "Dresses", "price": "R150", "sizes": "S–XL", "description": "Chic black long-sleeve mini dress with statement button detailing.", "image": "images/product-20.jpeg"}, {"id": 21, "name": "Burgundy Faux-Leather Maxi Skirt", "category": "Bottoms", "price": "R180", "sizes": "S–XL", "description": "Sleek burgundy faux-leather maxi skirt with a polished finish.", "image": "images/product-21.jpeg"}, {"id": 22, "name": "Cream Knit Mini Dress", "category": "Dresses", "price": "R120", "sizes": "S–XL", "description": "Soft cream knit mini dress with a fitted silhouette.", "image": "images/product-22.jpeg"}, {"id": 23, "name": "Red Off-Shoulder Maxi Dress", "category": "Dresses", "price": "R160", "sizes": "S–XL", "description": "Elegant red off-shoulder maxi dress with a flowing skirt.", "image": "images/product-23.jpeg"}, {"id": 24, "name": "Black Lace-Hem Maxi Dress", "category": "Dresses", "price": "R150", "sizes": "S–XL", "description": "Fitted black maxi dress finished with a dramatic lace hem.", "image": "images/product-24.jpeg"}];
+const WHATSAPP_NUMBER = "27632782989"; // Example: 27821234567
+
+const filters = ["All", ...new Set(products.map(p => p.category))];
+const filterBox = document.getElementById("filters");
+const productBox = document.getElementById("products");
+
+filters.forEach((f,i)=>{
+  const b=document.createElement("button");
+  b.className="filter"+(i===0?" active":"");
+  b.textContent=f;
+  b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(f)};
+  filterBox.appendChild(b);
+});
+
+function render(filter="All"){
+  productBox.innerHTML="";
+  products.filter(p=>filter==="All"||p.category===filter).forEach(p=>{
+    const card=document.createElement("article");
+    card.className="card";
+    card.innerHTML=`
+      <img class="card-img" src="${p.image}" alt="${p.name}">
+      <div class="card-body">
+        <div class="card-cat">${p.category}</div>
+        <h3>${p.name}</h3>
+        <div class="price">${p.price}</div>
+        <div class="details">${p.sizes}<br>${p.description}</div>
+        <a href="#" class="order" onclick="openModal(${p.id});return false;">View & enquire</a>
+      </div>`;
+    productBox.appendChild(card);
+  });
+}
+function openModal(id){
+  const p=products.find(x=>x.id===id);
+  document.getElementById("modalImg").src=p.image;
+  document.getElementById("modalImg").alt=p.name;
+  document.getElementById("modalCat").textContent=p.category;
+  document.getElementById("modalName").textContent=p.name;
+  document.getElementById("modalPrice").textContent=p.price;
+  document.getElementById("modalDesc").textContent=p.description;
+  document.getElementById("modalSizes").textContent=p.sizes;
+  const msg=`Hi Anna's Closet! I'd like to enquire about the ${p.name}. Please let me know the available sizes, price and delivery options.`;
+  document.getElementById("modalOrder").href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+render();
+</script>
+</body>
+</html>
